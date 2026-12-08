@@ -66,10 +66,12 @@ grpm() {
 
 # post-pull
 function pp() {
+  client="${1:-PortlandGeneral}"
   inv install-python-deps
   # inv localdev.migrate-all --client=championenergy
   # inv localdev.migrate-all --client=oeus
-  inv localdev.migrate-all --client=PortlandGeneral
+  inv localdev.migrate-all --client=$client
+  stderr "Done for $client"
 }
 
 # Wrapper around 'inv multi-pytest' which allows args of the form
