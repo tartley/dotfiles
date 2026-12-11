@@ -452,7 +452,7 @@ noremap <silent> <Leader>P :call fzf#run({
 \})<CR>
 
 " fzf open Python test
-noremap <silent> <Leader>t :call fzf#run({
+noremap <silent> <Leader>T :call fzf#run({
 \   'source': 'fd --type=f --extension=py test_',
 \   'sink': 'e',
 \   'options': '
