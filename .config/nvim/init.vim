@@ -420,19 +420,9 @@ nnoremap <silent> <C-]> :call fzf#vim#tags(expand('<cword>'), fzf#vim#with_previ
 
 noremap <Leader>? :echo ",f: fzf editable files,\n,F: include dotfiles (hidden),\n,a: include gitignores (all),\n,p: .py files,\n,P: including tests,\n,b: branch modified files"<CR>
 
-" Open commonly editable files (eg. not .pyc)
+" fzf open file
+" Include hidden dotfiles, but omit git ignored files.
 noremap <silent> <Leader>f :call fzf#run({
-\   'source': 'fd --type=f',
-\   'sink': 'e',
-\   'options': '
-\       --preview-window="up:50%"
-\       --preview="batcat --color=always --style=changes --line-range=:36 {}"
-\   '
-\})<CR>
-
-
-" Include hidden (dotfiles), but still omit git ignored files.
-noremap <silent> <Leader>F :call fzf#run({
 \   'source': 'fd --type=f --hidden',
 \   'sink': 'e',
 \   'options': '
@@ -441,19 +431,9 @@ noremap <silent> <Leader>F :call fzf#run({
 \   '
 \})<CR>
 
-" Include ALL files
-noremap <silent> <Leader>a :call fzf#run({
-\   'source': 'fd --type=f --unrestricted',
-    \   'sink': 'e',
-\   'options': '
-\       --preview-window="up:50%"
-\       --preview="batcat --color=always --style=changes --line-range=:36 {}"
-\   '
-\})<CR>
-
-" Open Python file, but not tests
+" fzf open Python file
 noremap <silent> <Leader>p :call fzf#run({
-\   'source': 'fd --type=f --extension=py --exclude=test_*',
+\   'source': 'fd --type=f --extension=py',
 \   'sink': 'e',
 \   'options': '
 \       --preview-window="up:50%"
@@ -461,9 +441,19 @@ noremap <silent> <Leader>p :call fzf#run({
 \   '
 \})<CR>
 
-" Open Python file including tests
+" fzf open Python file (but not tests)
 noremap <silent> <Leader>P :call fzf#run({
-\   'source': 'fd --type=f --extension=py',
+\   'source': 'fd --type=f --extension=py --exclude=test_* --exclude=tests',
+\   'sink': 'e',
+\   'options': '
+\       --preview-window="up:50%"
+\       --preview="batcat --color=always --style=changes --line-range=:36 {}"
+\   '
+\})<CR>
+
+" fzf open Python test
+noremap <silent> <Leader>t :call fzf#run({
+\   'source': 'fd --type=f --extension=py test_',
 \   'sink': 'e',
 \   'options': '
 \       --preview-window="up:50%"
@@ -473,7 +463,7 @@ noremap <silent> <Leader>P :call fzf#run({
 
 " Open files modified in this git branch
 noremap <silent> <Leader>B :call fzf#run({
-\   'source': 'gdn',
+\   'source': 'gfb',
 \   'sink': 'e',
 \   'options': '
 \       --ansi
