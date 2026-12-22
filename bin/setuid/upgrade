@@ -2,5 +2,6 @@
 
 sudo apt -qy update
 sudo apt -qy upgrade
+sudo apt -qy autoremove
 sudo snap refresh
 
